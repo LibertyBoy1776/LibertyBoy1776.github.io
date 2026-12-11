@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12081c">
+<meta name="description" content="Bob's Arcade — seventeen finished HTML5 games, ready to play in the browser.">
+<title>Bob's Arcade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312081c'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='18'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #fff8ee;
+    --muted: #d8c9ea;
+    --gold: #ffd15c;
+    --cyan: #5ef2d2;
+    --line: rgba(255, 248, 238, 0.14);
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 420px at 50% -8%, rgba(255, 79, 139, 0.28), transparent 60%),
+      radial-gradient(700px 380px at 100% 0%, rgba(94, 242, 210, 0.12), transparent 55%),
+      linear-gradient(180deg, #241038 0%, #12081c 28%, #0c0614 100%);
+    padding:
+      calc(18px + env(safe-area-inset-top))
+      calc(16px + env(safe-area-inset-right))
+      calc(32px + env(safe-area-inset-bottom))
+      calc(16px + env(safe-area-inset-left));
+  }
+
+  .wrap {
+    width: min(1080px, 100%);
+    margin: 0 auto;
+  }
+
+  .marquee {
+    position: relative;
+    text-align: center;
+    border: 3px solid var(--gold);
+    border-radius: 22px;
+    padding: 26px 18px 20px;
+    background:
+      linear-gradient(180deg, rgba(255, 209, 92, 0.12), rgba(255, 255, 255, 0.03));
+    box-shadow: var(--shadow), inset 0 0 0 6px rgba(18, 8, 28, 0.55);
+  }
+
+  .marquee::before {
+    content: "";
+    display: block;
+    height: 10px;
+    margin: -8px auto 14px;
+    width: min(280px, 70%);
+    background:
+      radial-gradient(circle, #fff1b8 2.5px, #ffb020 3px, transparent 3.6px) 0 50% / 18px 10px repeat-x;
+  }
+
+  .eyebrow {
+    margin: 0;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+
+  h1 {
+    margin: 6px 0 0;
+    font-size: clamp(2.4rem, 9vw, 4.4rem);
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-shadow: 0 0 22px rgba(255, 209, 92, 0.4);
+  }
+
+  .lede {
+    margin: 12px auto 0;
+    max-width: 36rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+
+  .tip {
+    margin: 18px 0 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(94, 242, 210, 0.1);
+    border: 1px solid rgba(94, 242, 210, 0.38);
+    color: #e7fff8;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  h2 {
+    margin: 28px 0 12px;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h2 span {
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-weight: 500;
+  }
+
+  .grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 92px;
+    padding: 16px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.035));
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .featured .card {
+    background: linear-gradient(180deg, rgba(255, 176, 32, 0.18), rgba(255, 255, 255, 0.04));
+    border-color: rgba(255, 209, 92, 0.45);
+  }
+
+  .card:hover {
+    border-color: rgba(255, 209, 92, 0.85);
+  }
+
+  .card:active {
+    transform: scale(0.985);
+  }
+
+  .card:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+  }
+
+  .mark {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    font-size: 1.7rem;
+    line-height: 1;
+    background: rgba(8, 4, 16, 0.45);
+    border: 1px solid rgba(255, 248, 238, 0.12);
+  }
+
+  .copy { min-width: 0; }
+
+  .card h3 {
+    margin: 0 0 4px;
+    font-size: 1.18rem;
+    line-height: 1.2;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+
+  .go {
+    margin-left: auto;
+    flex: 0 0 auto;
+    color: var(--gold);
+    font-size: 1.6rem;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @media (min-width: 760px) {
+    body { padding-top: calc(28px + env(safe-area-inset-top)); }
+    .marquee { padding: 32px 28px 24px; }
+    .featured { grid-template-columns: repeat(3, 1fr); }
+    .featured .card { align-items: flex-start; min-height: 148px; }
+    .featured .go { align-self: center; }
+    .arcade { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="marquee">
+      <p class="eyebrow">Insert coin · 17 games</p>
+      <h1>Bob's Arcade</h1>
+      <p class="lede">Finished single-file games. Tap a cabinet and play in the browser — phone, tablet, or desktop.</p>
+      <p class="tip">On iPhone: tap Share → Add to Home Screen to keep any game handy.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="bot-games">
+        <h2 id="bot-games">Bot Games <span>· featured</span></h2>
+        <div class="grid featured">
+          <a class="card" href="bot-bartender.html">
+            <span class="mark" aria-hidden="true">🥤</span>
+            <span class="copy">
+              <h3>Bot Bartender</h3>
+              <p>Tapper-style bar game serving root-beer floats to John's bots.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="bob-climbs.html">
+            <span class="mark" aria-hidden="true">🏗️</span>
+            <span class="copy">
+              <h3>Bob Climbs</h3>
+              <p>Climb girders and rescue Penny from Mega-Jefe.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="bob-burrows.html">
+            <span class="mark" aria-hidden="true">⛏️</span>
+            <span class="copy">
+              <h3>Bob Burrows</h3>
+              <p>Dig tunnels and reboot chasing bots.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="the-arcade">
+        <h2 id="the-arcade">The Arcade</h2>
+        <div class="grid arcade">
+          <a class="card" href="skyherd.html">
+            <span class="mark" aria-hidden="true">🪐</span>
+            <span class="copy">
+              <h3>Skyherd</h3>
+              <p>Side-scrolling planet-defense shooter.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="clovercup.html">
+            <span class="mark" aria-hidden="true">⛳</span>
+            <span class="copy">
+              <h3>Clovercup</h3>
+              <p>18-hole mini golf, 1–4 players.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="neon-rebound.html">
+            <span class="mark" aria-hidden="true">🧱</span>
+            <span class="copy">
+              <h3>Neon Rebound</h3>
+              <p>Brick breaker.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="starlance.html">
+            <span class="mark" aria-hidden="true">🚀</span>
+            <span class="copy">
+              <h3>Starlance</h3>
+              <p>Cockpit space fighter.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="silent-sky.html">
+            <span class="mark" aria-hidden="true">🚪</span>
+            <span class="copy">
+              <h3>Silent Sky</h3>
+              <p>Escape room.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="acorn-run.html">
+            <span class="mark" aria-hidden="true">🐿️</span>
+            <span class="copy">
+              <h3>Acorn Run</h3>
+              <p>Hopping and road-crossing game.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="blue-water-ace.html">
+            <span class="mark" aria-hidden="true">✈️</span>
+            <span class="copy">
+              <h3>Blue Water Ace</h3>
+              <p>Jet combat.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="whisker-wheels.html">
+            <span class="mark" aria-hidden="true">🏎️</span>
+            <span class="copy">
+              <h3>Whisker Wheels Grand Prix</h3>
+              <p>Kart racer.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="lumis-loop.html">
+            <span class="mark" aria-hidden="true">🌀</span>
+            <span class="copy">
+              <h3>Lumi's Loop</h3>
+              <p>Maze chase.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="beat-drop.html">
+            <span class="mark" aria-hidden="true">🎵</span>
+            <span class="copy">
+              <h3>Beat Drop</h3>
+              <p>Rhythm game.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="nova-strike.html">
+            <span class="mark" aria-hidden="true">💫</span>
+            <span class="copy">
+              <h3>Nova Strike</h3>
+              <p>Space shooter.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="kestrel-run.html">
+            <span class="mark" aria-hidden="true">🚘</span>
+            <span class="copy">
+              <h3>Kestrel Run</h3>
+              <p>Spy car racer.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="highway-needle.html">
+            <span class="mark" aria-hidden="true">🛣️</span>
+            <span class="copy">
+              <h3>Highway Needle</h3>
+              <p>Traffic weaving.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+          <a class="card" href="good-dog.html">
+            <span class="mark" aria-hidden="true">🐶</span>
+            <span class="copy">
+              <h3>Good Dog</h3>
+              <p>Dog photo jigsaw puzzle.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Seventeen cabinets. One folder. Play from the page you're on.</p>
+    </footer>
+  </div>
+</body>
+</html>
