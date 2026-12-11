@@ -1,2 +1,30 @@
-# .github.io
-Liberty Games Repo
+# Bob's Arcade
+
+Seventeen finished single-file HTML5 games, ready to play in the browser — including iPhone Safari. Each game is one self-contained page (Canvas 2D and Web Audio, no external dependencies).
+
+**Live site:** https://libertyboy1776.github.io/
+
+## Bot Games
+
+- [Bot Bartender](https://libertyboy1776.github.io/bot-bartender.html) — Tapper-style bar game serving root-beer floats to John's bots
+- [Bob Climbs](https://libertyboy1776.github.io/bob-climbs.html) — climb girders and rescue Penny from Mega-Jefe
+- [Bob Burrows](https://libertyboy1776.github.io/bob-burrows.html) — dig tunnels and reboot chasing bots
+
+## The Arcade
+
+- [Skyherd](https://libertyboy1776.github.io/skyherd.html) — side-scrolling planet-defense shooter
+- [Clovercup](https://libertyboy1776.github.io/clovercup.html) — 18-hole mini golf, 1–4 players
+- [Neon Rebound](https://libertyboy1776.github.io/neon-rebound.html) — brick breaker
+- [Starlance](https://libertyboy1776.github.io/starlance.html) — cockpit space fighter
+- [Silent Sky](https://libertyboy1776.github.io/silent-sky.html) — escape room
+- [Acorn Run](https://libertyboy1776.github.io/acorn-run.html) — hopping and road-crossing game
+- [Blue Water Ace](https://libertyboy1776.github.io/blue-water-ace.html) — jet combat
+- [Whisker Wheels Grand Prix](https://libertyboy1776.github.io/whisker-wheels.html) — kart racer
+- [Lumi's Loop](https://libertyboy1776.github.io/lumis-loop.html) — maze chase
+- [Beat Drop](https://libertyboy1776.github.io/beat-drop.html) — rhythm game
+- [Nova Strike](https://libertyboy1776.github.io/nova-strike.html) — space shooter
+- [Kestrel Run](https://libertyboy1776.github.io/kestrel-run.html) — spy car racer
+- [Highway Needle](https://libertyboy1776.github.io/highway-needle.html) — traffic weaving
+- [Good Dog](https://libertyboy1776.github.io/good-dog.html) — dog photo jigsaw puzzle
+
+On iPhone, open a game and tap Share → Add to Home Screen to keep it handy.
