@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#071422">
-<meta name="description" content="Christmas Beat Drop — a holiday rhythm game with sleigh bells, ornaments, and snow.">
+<meta name="description" content="Christmas Beat Drop — ten traditional Christmas carols, from a gentle Silent Night to an intense Carol of the Bells.">
 <title>Christmas Beat Drop</title>
 <style>
 *{box-sizing:border-box}
@@ -26,13 +26,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   radial-gradient(circle,#2ea85a 3px,transparent 3.6px) 16px 8px/32px 16px repeat-x,
   radial-gradient(circle,#9fd8ff 3px,transparent 3.6px) 24px 8px/32px 16px repeat-x}
 .tag{color:#d5ecff;opacity:.9;letter-spacing:.28em;font-size:clamp(11px,2.6vw,14px);margin:12px 0 20px;text-transform:uppercase;text-align:center}
-.songs{display:flex;flex-direction:column;gap:12px;width:min(560px,100%)}
-.song{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:2px solid var(--c);background:linear-gradient(90deg,rgba(6,16,28,.72),rgba(18,40,32,.55));color:#fff;cursor:pointer;text-align:left;font:inherit;
+.songs{display:flex;flex-direction:column;gap:8px;width:min(920px,100%)}
+.song{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:2px solid var(--c);background:linear-gradient(90deg,rgba(6,16,28,.72),rgba(18,40,32,.55));color:#fff;cursor:pointer;text-align:left;font:inherit;
  box-shadow:0 0 14px -4px var(--c),inset 0 0 22px -12px var(--c);transition:transform .12s,box-shadow .12s;touch-action:manipulation}
 .song:hover,.song:focus-visible{transform:translateY(-2px) scale(1.015);box-shadow:0 0 26px 0 var(--c),inset 0 0 30px -10px var(--c);outline:none}
-.song .num{font-size:28px;font-weight:900;color:var(--c);width:30px;text-align:center;text-shadow:0 0 10px var(--c)}
+.song .num{font-size:20px;font-weight:900;color:var(--c);width:36px;text-align:center;text-shadow:0 0 10px var(--c)}
 .song .info{flex:1;min-width:0}
-.song .name{font-size:20px;font-weight:800}
+.song .name{font-size:16px;font-weight:800}
 .song .meta{font-size:12.5px;opacity:.78;margin-top:3px}
 .song .diff{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--c)}
 .song .best{text-align:right;font-size:12px;opacity:.9;min-width:78px}
@@ -59,6 +59,9 @@ h2{font-size:clamp(30px,8vw,52px);margin:0 0 6px;font-weight:900;letter-spacing:
 #pauseBtn{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;width:44px;height:44px;border-radius:50%;border:2px solid rgba(242,193,78,.7);background:rgba(6,16,28,.55);color:#fff;font:900 16px inherit;display:none;cursor:pointer;touch-action:manipulation}
 #pauseBtn.show{display:block}
 .foot{margin-top:16px;font-size:11px;opacity:.55;text-align:center;max-width:520px}
+@media (min-width:900px){
+  .songs{display:grid;grid-template-columns:1fr 1fr;}
+}
 @media (prefers-reduced-motion:reduce){
   .logo .bd,.badge{animation:none}
   .song,.btn{transition:none}
@@ -73,9 +76,9 @@ h2{font-size:clamp(30px,8vw,52px);margin:0 0 6px;font-weight:900;letter-spacing:
 <div id="title" class="screen show">
   <h1 class="logo"><span class="xm">Christmas</span><span class="bd">Beat Drop</span></h1>
   <div class="lights" aria-hidden="true"></div>
-  <div class="tag">Sleigh bells · 4 lanes · music box</div>
+  <div class="tag">Ten carols · easiest to intense · music box</div>
   <div class="songs" id="songList"></div>
-  <div class="howto">Hit <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> (or <kbd>←</kbd> <kbd>↓</kbd> <kbd>↑</kbd> <kbd>→</kbd>) as notes cross the line &mdash; hold the long ones. On a phone, tap the lanes. <kbd>Esc</kbd>/<kbd>P</kbd> pauses.</div>
+  <div class="howto">Hit <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> (or <kbd>←</kbd> <kbd>↓</kbd> <kbd>↑</kbd> <kbd>→</kbd>) as notes cross the line &mdash; hold the long ones. On a phone, tap the lanes. Keys <kbd>1</kbd>–<kbd>9</kbd> and <kbd>0</kbd> pick a level. <kbd>Esc</kbd>/<kbd>P</kbd> pauses.</div>
   <div class="settings">
     <label>Offset <input id="offset" type="range" min="-200" max="200" step="5"><output id="offsetOut"></output></label>
     <label>Speed <input id="speed" type="range" min="1" max="10" step="1"><output id="speedOut"></output></label>
@@ -100,6 +103,7 @@ h2{font-size:clamp(30px,8vw,52px);margin:0 0 6px;font-weight:900;letter-spacing:
   <div class="stats" id="resStats"></div>
   <div class="btns">
     <button class="btn" id="retryBtn">Retry</button>
+    <button class="btn" id="nextBtn">Next level</button>
     <button class="btn alt" id="menuBtn">Song select</button>
   </div>
 </div>
@@ -118,176 +122,205 @@ const LANE_COL=['#e23d4a','#1f9a52','#f2c14e','#9fd8ff'];
 const KEYMAP={KeyD:0,KeyF:1,KeyJ:2,KeyK:3,ArrowLeft:0,ArrowDown:1,ArrowUp:2,ArrowRight:3};
 const WIN={P:0.045,Gr:0.090,Go:0.135};
 const JUDGE={P:{txt:'PERFECT',col:'#fff6d0',pts:300,hp:2,w:1},Gr:{txt:'GREAT',col:'#7dffa2',pts:200,hp:1.5,w:0.75},Go:{txt:'GOOD',col:'#ffd56a',pts:100,hp:0.5,w:0.45},M:{txt:'MISS',col:'#ff5a6a',pts:0,hp:-7,w:0}};
-const SCALES={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],mixolydian:[0,2,4,5,7,9,10]};
-
 // ---------- storage ----------
 const store={get(k,d){try{const v=localStorage.getItem('xmasbeat.'+k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('xmasbeat.'+k,JSON.stringify(v));}catch(e){}}};
 const settings=Object.assign({offset:0,speed:4,nofail:false},store.get('settings',{}));
 
-// ---------- songs ----------
-const SONGS=[
- {id:'hearth',name:'Hearthlight',genre:'Fireside chimes',bpm:100,level:0,diff:'EASY',stars:1,col:'#e23d4a',col2:'#f2c14e',root:53,scale:'major',style:'chill',seed:7,wave:'triangle',bright:3400,lv:1.35,
-  prog:{verse:[0,4,5,3],chorus:[3,4,0,5],intro:[0,4,5,3],break:[5,3,0,4],outro:[0]},
-  sections:[['intro',4],['verse',8],['chorus',8],['break',4],['chorus',8],['outro',2]]},
- {id:'sleigh',name:'Sleighline',genre:'Holiday electro',bpm:128,level:1,diff:'MEDIUM',stars:2,col:'#1f9a52',col2:'#9fd8ff',root:55,scale:'mixolydian',style:'house',seed:42,wave:'triangle',bright:3600,lv:1.15,
-  prog:{verse:[0,3,5,4],chorus:[0,5,2,6],intro:[0,5,2,6],build:[5,6,5,6],break:[5,2,6,0],outro:[0]},
-  sections:[['intro',4],['verse',8],['build',4],['chorus',8],['break',4],['verse',8],['chorus',8],['outro',2]]},
- {id:'northstar',name:'North Star',genre:'Winter rush',bpm:150,level:2,diff:'HARD',stars:3,col:'#f2c14e',col2:'#e23d4a',root:50,scale:'mixolydian',style:'drive',seed:1337,wave:'triangle',bright:3800,lv:1,
-  prog:{verse:[0,0,5,6],chorus:[0,5,2,6],intro:[0,0,5,6],build:[3,3,4,4],break:[5,6,3,4],outro:[0]},
-  sections:[['intro',4],['verse',8],['build',4],['chorus',8],['break',4],['verse',8],['build',4],['chorus',8],['outro',2]]}
-];
-
-function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+// ---------- carols ----------
 const mtof=m=>440*Math.pow(2,(m-69)/12);
-
-function buildSong(song){
- const R=rng(song.seed), L=song.level, sd=60/song.bpm/4, sc=SCALES[song.scale];
- const dm=d=>song.root+12*Math.floor(d/7)+sc[((d%7)+7)%7];
- const ev=[], src=[];
- const push=(s,k,o)=>ev.push(Object.assign({t:LEAD+s*sd,k},o||{}));
- const phrases={};
- function genPitches(rh,bar0,cur,lo,hi,prog,resolve){
-  const out=[];
-  rh.forEach((s,i)=>{
-   const ch=prog[(bar0+(s>>4))%4]; let d;
-   const strong=s%8===0||(resolve&&i===rh.length-1);
-   if(strong){const c=[];for(let k=-1;k<=3;k++)for(const o of [0,2,4]){const x=ch+o+7*k;if(x>=lo&&x<=hi)c.push(x);}
-     if(resolve&&i===rh.length-1){const r=c.filter(x=>((x-ch)%7+7)%7===0);if(r.length){c.length=0;c.push(...r);}}
-     c.sort((a,b)=>Math.abs(a-cur)-Math.abs(b-cur));d=c[R()<0.7||c.length<2?0:1];}
-   else{const st=[-2,-1,-1,1,1,2,0,3,-3,-1,1];d=cur+st[(R()*st.length)|0];if(d<lo)d=lo+1;if(d>hi)d=hi-1;}
-   out.push(d);cur=d;});
-  return out;
- }
- function rhythm(dens){
-  const on=[];
-  for(let s=0;s<32;s++){let p;
-   if(s%16===0)p=1;else if(s%8===0)p=0.8;else if(s%4===0)p=0.25+0.5*dens;else if(s%2===0)p=0.65*dens-0.12;else p=L===2?0.5*dens-0.12:0;
-   if(R()<p)on.push(s);}
-  if(on.length<4){for(const s of [8,16,24])if(!on.includes(s))on.push(s);on.sort((a,b)=>a-b);}
-  return on;
- }
- function makePhrase(type,prog){
-  const dens=[0.55,0.55,0.75][L]+(type==='chorus'?0.18:0);
-  const [lo,hi]=type==='chorus'?[5,13]:[2,10];
-  const rA=rhythm(dens), rB=rA.filter(s=>s<20).concat([24]);
-  const units=[[rA,0],[rA,2],[rA,4],[rB,6]];
-  const notes=[]; let cur=type==='chorus'?9:5; let pa=null;
-  units.forEach(([rh,bar0],u)=>{
-   let ps;
-   if(u===2&&pa)ps=pa; else ps=genPitches(rh,bar0,cur,lo,hi,prog,u===3);
-   if(u===0)pa=ps;
-   rh.forEach((s,i)=>{const nx=i<rh.length-1?rh[i+1]:32;notes.push({s:bar0*16+s,dur:Math.min(nx-s,12),deg:ps[i],fin:u===3&&i===rh.length-1});});
-   cur=ps[ps.length-1];
-  });
-  return notes;
- }
- const bassRoot=ch=>{let m=dm(ch)-12;while(m>song.root-6)m-=12;while(m<song.root-17)m+=12;return m;};
- let bar=0;
- for(const [type,bars] of song.sections){
-  const prog=song.prog[type]||song.prog.verse;
-  let ph=null;
-  if(type==='verse'||type==='chorus')ph=phrases[type]||(phrases[type]=makePhrase(type,prog));
-  for(let b=0;b<bars;b++,bar++){
-   const s0=bar*16, ch=prog[b%4], last=b===bars-1, intro=type==='intro';
-   const K=(s,v=1)=>{push(s0+s,'kick',{v});if(intro)src.push({s:s0+s,dur:1,kind:'drum',lane:b%2?1:0});};
-   const Sn=(s,v=1)=>{push(s0+s,'snare',{v});if(intro)src.push({s:s0+s,dur:1,kind:'drum',lane:b%2?2:3});};
-   const Hh=(s,v=1)=>push(s0+s,'hat',{v}), Oh=(s,v=1)=>push(s0+s,'ohat',{v});
-   // ---- drums ----
-   if(b===0&&type!=='intro'&&type!=='break')push(s0,'crash');
-   if(type==='outro'){
-    if(b===0){K(0);src.push({s:s0,dur:1,kind:'end',lane:0},{s:s0,dur:1,kind:'end',lane:3});}
-   }else if(type==='break'){
-    for(let s=0;s<16;s+=4)Hh(s+2,0.45);
-    if(last)for(let s=8;s<16;s+=(L===0?2:1))Sn(s,0.25+s/28);
-    src.push({s:s0,dur:16,kind:'pad',lane:((ch%4)+4)%4});
-   }else if(type==='build'){
-    K(0);K(8);if(b<bars-1){K(4);K(12);}
-    const iv=b<bars-2?4:b<bars-1?2:1;
-    for(let s=0;s<16;s+=iv)Sn(s,0.3+0.6*((b*16+s)/(bars*16)));
-    for(let s=0;s<16;s+=2)Hh(s,0.5);
-   }else{
-    const st=song.style, chorus=type==='chorus';
-    const snareOn=!intro||b>=2;
-    if(st==='chill'){K(0);K(10);if(chorus)K(7,0.7);if(snareOn){Sn(4);Sn(12);}
-      for(let s=0;s<16;s+=2)Hh(s,s%4?0.45:0.75);if(chorus)Oh(14,0.6);}
-    else if(st==='house'){K(0);K(4);K(8);K(12);if(snareOn){Sn(4,0.9);Sn(12,0.9);}
-      for(let s=2;s<16;s+=4)Oh(s,0.7);if(chorus)for(let s=0;s<16;s++)if(s%4!==2)Hh(s,s%2?0.3:0.5);}
-    else{if(chorus){K(0);K(4);K(8);K(12);K(14,0.7);}else{K(0);K(6,0.8);K(8);K(11,0.7);}
-      if(snareOn){Sn(4);Sn(12);}
-      for(let s=0;s<16;s++)Hh(s,s%4===0?0.7:s%2?0.3:0.5);if(chorus)for(let s=2;s<16;s+=4)Oh(s,0.5);}
-    if(last&&!intro){Sn(13,0.5);Sn(14,0.7);Sn(15,0.9);}
-   }
-   // ---- bass ----
-   const bm=bassRoot(ch);
-   const B=(s,d,m=bm,v=1)=>push(s0+s,'bass',{m,d:d*sd*0.92,v});
-   if(type==='build'){for(let s=0;s<16;s+=2)B(s,1.5,bm,0.8);}
-   else if(type!=='break'&&type!=='outro'&&!(intro&&b<2)){
-    if(song.style==='chill'){B(0,6);B(6,4,bm+7,0.8);B(10,6);}
-    else if(song.style==='house'){B(0,1.5,bm,0.7);for(let s=2;s<16;s+=4)B(s,2);if(type==='chorus')B(15,1,bm+12,0.6);}
-    else{for(let s=0;s<16;s+=2)B(s,1.6,(s===6||s===14)?bm+12:bm,s%4?0.8:1);}
-   }else if(type==='outro'&&b===0)B(0,8);
-   // ---- pad ----
-   if(type!=='outro'||b===0){
-    const pv=type==='break'?1.3:song.style==='chill'?1:type==='chorus'?0.8:0.55;
-    push(s0,'pad',{ms:[0,2,4,5].map(o=>dm(ch+o)),d:16*sd*(type==='outro'?2:1),v:pv});
-   }
-   // ---- melody ----
-   if(ph){
-    const bi=b%8;
-    for(const n of ph){if((n.s>>4)!==bi)continue;
-     const s=s0+(n.s&15), m=dm(n.deg)+12;
-     push(s,'lead',{m,d:n.dur*sd*(n.dur>2?0.9:0.8),v:type==='chorus'?1.15:0.95});
-     if(type==='chorus')push(s,'lead',{m:m-12,d:n.dur*sd*0.85,v:0.4});
-     src.push({s,dur:n.dur,deg:n.deg,fin:n.fin,kind:'mel',chorus:type==='chorus',down:(n.s&15)===0});
-    }
-   }
-   // ---- arp (build) ----
-   if(type==='build'){
-    const iv=L===2?1:2;
-    for(let s=0,i=0;s<16;s+=iv,i++){const d=ch+[0,2,4,7][i%4];push(s0+s,'arp',{m:dm(d)+12,d:iv*sd*0.9});
-     src.push({s:s0+s,dur:iv,kind:'arp',lane:i%4});}
-   }
-  }
- }
- ev.sort((a,b)=>a.t-b.t);
- const notes=buildChart(src,sd,L);
- const total=bar*16;
- return {ev,notes,sd,endT:LEAD+total*sd+1.2,len:total*sd};
+const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function midiOf(tok){
+ const m=/^([A-G])([#b]?)(-?\d+)$/.exec(tok);
+ if(!m) throw new Error('bad pitch '+tok);
+ return (parseInt(m[3],10)+1)*12+SEMI[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);
 }
-
-function buildChart(src,sd,L){
- src.sort((a,b)=>a.s-b.s);
- const grid=[2,2,1][L], minGap=[2,2,1][L], holdMin=[8,6,4][L];
- const notes=[], busy=[-1,-1,-1,-1], laneLast=[-99,-99,-99,-99];
- let lastS=-99, prevLane=-1, prevDeg=null;
- const free=(ln,s)=>busy[ln]<s&&s-laneLast[ln]>=2;
- for(const e of src){
-  const g2=e.kind==='arp'?(L===0?4:e.dur):grid;
-  if(e.s%g2!==0)continue;
-  if(e.kind==='end'){ // final chord
-   const ln=e.lane; if(busy[ln]<e.s){notes.push({t:LEAD+e.s*sd,end:0,lane:ln});laneLast[ln]=e.s;} lastS=e.s; continue;}
-  if(e.s-lastS<minGap)continue;
-  let ln=e.lane!==undefined?e.lane:((e.deg%4)+4)%4;
-  if(e.kind==='mel'&&prevDeg!==null&&e.deg!==prevDeg&&ln===prevLane)ln=(ln+(e.deg>prevDeg?1:3))%4;
-  if(!free(ln,e.s)){
-   const order=[1,3,2].map(k=>(ln+k)%4);let found=-1;
-   for(const o of order)if(free(o,e.s)){found=o;break;}
-   if(found<0)continue; ln=found;
-  }
+function pcsOf(name){
+ const m=/^([A-G])([#b]?)(m7|m|7|dim)?$/.exec(name);
+ if(!m) throw new Error('bad chord '+name);
+ const root=SEMI[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);
+ const q=m[3]||'';
+ const rel=q==='m'?[0,3,7]:q==='m7'?[0,3,7,10]:q==='7'?[0,4,7,10]:q==='dim'?[0,3,6]:[0,4,7,9];
+ return rel.map(o=>(root+o)%12);
+}
+function place(pc,lo,hi){let n=pc+60;while(n<lo)n+=12;while(n>hi)n-=12;return n;}
+function expandLead(s){return s.replace(/\{(\d+)\s+([^}]+)\}/g,(_,n,body)=>Array(+n).fill(body.trim()).join(' '));}
+function parseLead(str){
+ let e=0,chord='C';const notes=[];
+ for(const raw of expandLead(str).trim().split(/\s+/)){
+  if(!raw) continue;
+  if(raw[0]==='@'){chord=raw.slice(1);pcsOf(chord);continue;}
+  const bits=raw.split(':'); if(bits.length!==2) throw new Error('bad token '+raw);
+  const dur=+bits[1]; if(!(dur>0)) throw new Error('bad dur '+raw);
+  if(bits[0]!=='R') notes.push({midi:midiOf(bits[0]),dur,e,chord});
+  e+=dur;
+ }
+ if(!notes.length) throw new Error('empty lead');
+ return {notes,eighths:e};
+}
+function wantDouble(song,e){
+ const L=song.level,pos=e%song.barE,bar=Math.floor(e/song.barE);
+ if(L<4) return false;
+ if(L===4) return pos===0&&bar%4===0;
+ if(L===5) return pos===0&&bar%2===0;
+ if(L===6) return pos===0;
+ if(L===7) return pos===0||pos===Math.floor(song.barE/2);
+ if(L>=8&&L<=9) return pos%2===0;
+ return pos%4===0;
+}
+function makeChart(mel,song){
+ const notes=[],busy=[-1,-1,-1,-1];
+ let prevLane=-1,prevMidi=null;
+ const holdFrom=song.level>=8?3:song.level>=6?4:99;
+ for(const n of mel){
+  let lane=((n.midi%4)+4)%4;
+  if(prevMidi!==null&&n.midi===prevMidi) lane=(prevLane+1)%4;
+  else if(prevMidi!==null&&lane===prevLane) lane=(lane+(n.midi>prevMidi?1:3))%4;
+  const gap=0.2;
+  if(busy[lane]>n.sec){for(let k=1;k<=3;k++){const alt=(lane+k)%4;if(busy[alt]<=n.sec){lane=alt;break;}}}
   let end=0;
-  if(e.dur>=holdMin&&(L>0||e.fin||e.kind==='pad')){const es=e.s+e.dur-(L===0?2:1);if(es-e.s>=3)end=es;}
-  notes.push({t:LEAD+e.s*sd,end:end?LEAD+end*sd:0,lane:ln});
-  busy[ln]=end?end+1:e.s; laneLast[ln]=end||e.s;
-  // doubles
-  if(e.kind==='mel'&&e.chorus&&e.down&&(L===2||(L===1&&e.s%64===0))){
-   const ln2=(ln+2)%4; if(free(ln2,e.s)){notes.push({t:LEAD+e.s*sd,end:0,lane:ln2});busy[ln2]=e.s;laneLast[ln2]=e.s;}
+  if(n.dur>=holdFrom) end=n.sec+Math.max(0.16,n.durSec-gap);
+  notes.push({t:LEAD+n.sec,end:end?LEAD+end:0,lane});
+  busy[lane]=(end||n.sec)+gap;
+  if(wantDouble(song,n.e)){
+   let ln2=(lane+2)%4;
+   if(busy[ln2]>n.sec) ln2=(lane+3)%4;
+   if(ln2!==lane&&busy[ln2]<=n.sec){notes.push({t:LEAD+n.sec,end:0,lane:ln2});busy[ln2]=n.sec+gap;}
   }
-  lastS=e.s; prevLane=ln; if(e.deg!==undefined)prevDeg=e.deg;
+  prevLane=lane; prevMidi=n.midi;
  }
  notes.sort((a,b)=>a.t-b.t||a.lane-b.lane);
  return notes;
 }
-SONGS.forEach(s=>s.built=buildSong(s));
+function buildCarol(song){
+ const q=60/song.bpm, eighth=q/2;
+ let lead=song.lead.trim();
+ if(song.repeat>1) lead=Array(song.repeat).fill(lead).join(' ');
+ const parsed=parseLead(lead);
+ const mel=parsed.notes.map(n=>({midi:n.midi,dur:n.dur,e:n.e,sec:n.e*eighth,durSec:n.dur*eighth,chord:n.chord}));
+ const ev=[];
+ const push=(sec,k,o)=>ev.push(Object.assign({t:Math.max(0.02,LEAD+sec),k},o||{}));
+ for(let i=4;i>=1;i--){const t=LEAD-i*q;if(t>0.06){ev.push({t,k:'kick',v:i===1?0.55:0.32});ev.push({t,k:'hat',v:0.45});}}
+ if(song.level>=4) push(0,'crash');
+ for(const n of mel) push(n.sec,'lead',{m:n.midi,d:Math.max(0.09,Math.min(1.6,n.durSec*0.92)),v:1});
+ let i=0;
+ while(i<mel.length){
+  const ch=mel[i].chord; let j=i+1;
+  while(j<mel.length&&mel[j].chord===ch) j++;
+  const start=mel[i].sec;
+  const last=mel[j-1];
+  const end=(j<mel.length?mel[j].sec:last.sec+last.durSec)+(j<mel.length?0:1.15);
+  const pcs=pcsOf(ch);
+  const ms=pcs.map(pc=>place(pc,58,76));
+  push(start,'pad',{ms,d:Math.max(q,end-start),v:song.level>=8?0.62:0.85});
+  const startE=mel[i].e, endE=j<mel.length?mel[j].e:parsed.eighths;
+  for(let e=startE;e<endE;e+=2){
+   const onBar=e%song.barE===0;
+   if(song.level<=2&&!onBar) continue;
+   let bass=place(pcs[0],36,48);
+   const fifth=place((pcs[0]+7)%12,36,52);
+   push(e*eighth,'bass',{m:onBar?bass:fifth,d:Math.min(q*0.95,(endE-e)*eighth*0.9),v:onBar?1:0.62});
+  }
+  i=j;
+ }
+ const jStep=song.level<=2?4:song.level<=4?2:1;
+ const jv=song.level>=9?0.028:song.level>=6?0.04:0.055;
+ for(let e=0;e<parsed.eighths;e+=jStep){
+  if(jStep===1&&e%2===1&&song.level<8) continue;
+  push(e*eighth,'hat',{v:e%song.barE===0?jv*1.15:jv});
+ }
+ for(let e=0;e<parsed.eighths;e++){
+  const pos=e%song.barE;
+  if(pos===0) push(e*eighth,'kick',{v:song.level>=7?0.7:0.4});
+  else if(song.meter==='4'&&song.level>=7&&pos===4) push(e*eighth,'kick',{v:0.48});
+  else if(song.meter==='4'&&song.level>=4&&(pos===2||pos===6)) push(e*eighth,'snare',{v:0.5});
+  else if(song.meter==='6'&&pos===3) push(e*eighth,'kick',{v:0.36});
+  else if(song.meter==='3'&&song.level>=4&&(pos===2||pos===4)) push(e*eighth,'hat',{v:0.35});
+ }
+ ev.sort((a,b)=>a.t-b.t||(a.k==='lead'?1:-1));
+ const notes=makeChart(mel,song);
+ const len=parsed.eighths*eighth;
+ return {ev,notes,sd:eighth,endT:LEAD+len+1.35,len};
+}
+
+const SONGS=[
+ {id:'silent',name:'Silent Night',genre:'Traditional carol',bpm:72,level:1,diff:'WARM-UP',stars:1,scroll:0.78,barE:6,meter:'6',col:'#e23d4a',col2:'#f2c14e',lv:1.05,
+  lead:`@C G4:1 A4:1 G4:2 E4:8 G4:1 A4:1 G4:2 E4:8
+@G D5:2 D5:1 B4:9 @C C5:2 C5:1 G4:9
+@F A4:1 A4:1 C5:2 B4:1 A4:1 @C G4:1 A4:1 G4:2 E4:8
+@F A4:1 A4:1 C5:2 B4:1 A4:1 @C G4:1 A4:1 G4:2 E4:8
+@G D5:2 D5:1 F5:2 D5:1 B4:1 @C C5:7
+@C C5:6 E5:6 C5:2 G4:1 E4:1 G4:2 F4:1 D4:1 C4:10`},
+ {id:'manger',name:'Away in a Manger',genre:'Traditional carol',bpm:88,level:2,diff:'GENTLE',stars:1,scroll:0.84,barE:6,meter:'3',col:'#1f9a52',col2:'#f2c14e',lv:1.02,
+  lead:`@F C5:2 C5:2 Bb4:2 A4:2 A4:2 G4:2 F4:2 F4:2 E4:2 D4:2 C4:4
+@C7 C4:2 C4:2 D4:2 C4:2 C4:2 G4:2 E4:2 D4:2 C4:2 @F F4:2 A4:4
+@F C5:2 C5:2 Bb4:2 A4:2 A4:2 G4:2 F4:2 F4:2 E4:2 D4:2 C4:4
+@Bb C4:2 Bb4:2 A4:2 G4:2 A4:2 G4:2 @F F4:2 G4:2 @C D4:2 E4:2 @F F4:4`},
+ {id:'tree',name:'O Christmas Tree',genre:'Traditional carol',bpm:104,level:3,diff:'MODERATE',stars:2,scroll:0.90,barE:6,meter:'3',col:'#2ea85a',col2:'#e23d4a',lv:1,
+  lead:`@C R:4 G4:2 C5:2 C5:2 C5:2 D5:2 E5:2 E5:2 E5:6
+@G E5:2 D5:2 E5:2 @C F5:2 B4:2 D5:2 C5:6
+@C G5:2 G5:2 E5:2 A5:2 G5:2 G5:2 F5:2 F5:4
+@G F5:2 F5:2 D5:2 G5:2 F5:2 F5:2 E5:2 E5:4
+@C R:4 G4:2 C5:2 C5:2 C5:2 D5:2 E5:2 E5:2 E5:6
+@G E5:2 D5:2 E5:2 @C F5:2 B4:2 D5:2 C5:8`},
+ {id:'jingle',name:'Jingle Bells',genre:'Traditional carol',bpm:120,level:4,diff:'UPBEAT',stars:2,scroll:0.97,barE:8,meter:'4',col:'#f2c14e',col2:'#e23d4a',lv:0.98,repeat:2,
+  lead:`@C E4:2 E4:2 E4:4 E4:2 E4:2 E4:4 E4:2 G4:2 C4:2 D4:2 E4:8
+@F F4:2 F4:2 F4:2 F4:2 F4:2 E4:2 E4:2 E4:2 E4:1 E4:1 D4:2 D4:2 E4:2
+@G D4:4 G4:4
+@C E4:2 E4:2 E4:4 E4:2 E4:2 E4:4 E4:2 G4:2 C4:2 D4:2 E4:8
+@F F4:2 F4:2 F4:2 F4:2 F4:2 E4:2 E4:2 E4:1 E4:1 G4:2 G4:2 F4:2 D4:2
+@C C4:8`},
+ {id:'wenceslas',name:'Good King Wenceslas',genre:'Traditional carol',bpm:128,level:5,diff:'BRISK',stars:3,scroll:1.04,barE:8,meter:'4',col:'#9fd8ff',col2:'#f2c14e',lv:0.96,
+  lead:`@C C5:2 C5:2 C5:2 D5:2 C5:2 C5:2 G4:4
+@F A4:2 G4:2 A4:2 B4:2 C5:4 C5:4
+@C C5:2 C5:2 C5:2 D5:2 C5:2 C5:2 G4:4
+@F A4:2 G4:2 A4:2 B4:2 C5:4 C5:4
+@C G5:2 F5:2 E5:2 D5:2 E5:2 D5:2 C5:4
+@F A4:2 G4:2 A4:2 B4:2 C5:4 C5:4
+@G G4:2 G4:2 A4:2 B4:2 C5:2 C5:2 D5:4
+@C G5:2 F5:2 E5:2 D5:2 C5:2 @F F5:2 @C C5:6`},
+ {id:'merry',name:'We Wish You a Merry Christmas',genre:'Traditional carol',bpm:136,level:6,diff:'LIVELY',stars:3,scroll:1.10,barE:6,meter:'3',col:'#e23d4a',col2:'#2ea85a',lv:0.94,repeat:2,
+  lead:`@C G4:1 C5:2 C5:1 D5:2 C5:1 B4:2 A4:1 @F F4:2
+@Dm A4:1 D5:2 D5:1 E5:2 D5:1 C5:2 B4:1 @G G4:2
+@C G4:1 E5:2 E5:1 @F F5:2 E5:1 D5:2 C5:1 @Am A4:2 G4:2 G4:1 A4:1 @G D5:2 @C B4:2 C5:4
+@C G4:1 C5:2 C5:1 C5:2 B4:1 B4:2 C5:1 B4:2 A4:2 @G G4:4
+@G D5:1 E5:2 D5:1 D5:2 @C C5:1 G5:2 G4:1 G4:2 G4:1 @Dm A4:2 D5:1 @G B4:2 @C C5:6`},
+ {id:'deck',name:'Deck the Halls',genre:'Traditional carol',bpm:148,level:7,diff:'FAST',stars:4,scroll:1.16,barE:8,meter:'4',col:'#2ea85a',col2:'#f2c14e',lv:0.92,repeat:2,
+  lead:`@C G4:1 F4:1 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1
+@G D4:1 E4:1 F4:1 D4:1 E4:1 D4:1 C4:1 B3:1 @C C4:8
+@C G4:1 F4:1 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1
+@G D4:1 E4:1 F4:1 D4:1 E4:1 D4:1 C4:1 B3:1 @C C4:8
+@C D4:1 E4:1 F4:1 D4:1 E4:1 F4:1 G4:2
+@C E4:1 F4:1 G4:1 A4:1 B4:1 C5:1 B4:1 A4:1 @G G4:8
+@C G4:1 F4:1 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1
+@F A4:1 A4:1 A4:1 A4:1 @C G4:1 F4:1 E4:1 D4:1 @C C4:8`},
+ {id:'hark',name:'Hark! The Herald Angels Sing',genre:'Traditional carol',bpm:156,level:8,diff:'ENERGETIC',stars:4,scroll:1.22,barE:8,meter:'4',col:'#f2c14e',col2:'#9fd8ff',lv:0.9,
+  lead:`@G R:6 D4:2 G4:2 G4:2 G4:2 B4:2 A4:2 G4:4 R:2
+@D D4:2 D4:2 D4:2 G4:2 B4:2 A4:2 G4:6
+@G G4:2 G4:2 G4:2 B4:2 A4:2 G4:4 R:2
+@D D4:2 D4:2 D4:2 G4:2 B4:2 A4:2 G4:4 G4:2
+@D D5:2 D5:2 D5:2 B4:2 C5:2 B4:2 A4:4
+@G G4:2 G4:2 G4:2 D5:2 B4:2 A4:2 G4:4
+@G G4:2 B4:2 D5:2 D5:2 @C C5:2 B4:2 A4:2
+@D G4:2 A4:2 B4:2 A4:2 @G G4:6
+@G D4:2 G4:2 G4:2 G4:2 B4:2 A4:2 G4:2
+@C D5:2 C5:2 B4:2 A4:2 @G G4:8`},
+ {id:'joy',name:'Joy to the World',genre:'Traditional carol',bpm:168,level:9,diff:'RAPID',stars:5,scroll:1.30,barE:4,meter:'4',col:'#e23d4a',col2:'#f2c14e',lv:0.88,repeat:2,
+  lead:`@C C5:3 B4:1 A4:2 G4:2 F4:2 E4:2 D4:2 C4:6
+@G G4:1 A4:1 A4:2 B4:1 B4:1 @C C5:4
+@C C5:2 C5:1 B4:1 A4:2 G4:2 G4:1 F4:1 E4:4
+@C C5:2 C5:1 B4:1 A4:2 G4:2 G4:1 F4:1 E4:4
+@C E4:1 E4:1 E4:1 E4:1 E4:1 F4:1 G4:2 F4:1 E4:1 D4:2 D4:1 D4:1 D4:1 D4:1 E4:1 F4:2
+@C E4:2 D4:2 C4:2 C5:2 @F A4:1 @C G4:1 F4:2 E4:1 F4:1 E4:2 D4:2 C4:6`},
+ {id:'bells',name:'Carol of the Bells',genre:'Traditional carol',bpm:152,level:10,diff:'INTENSE',stars:5,scroll:1.40,barE:4,meter:'4',col:'#9fd8ff',col2:'#e23d4a',lv:0.86,repeat:2,
+  lead:`@Am {12 C5:1 B4:1 C5:1 A4:1}
+@C {4 E5:1 D5:1 E5:1 C5:1}
+@Am {4 C5:1 B4:1 C5:1 A4:1}
+@Am E4:1 F#4:1 G#4:1 A4:1 B4:1 C5:1 D5:1 E5:2
+@Am {8 C5:1 B4:1 C5:1 A4:1}
+@Am C5:1 B4:1 C5:1 A4:2 A4:6`}
+];
+SONGS.forEach(s=>{s.built=buildCarol(s);});
+
 
 // ---------- audio ----------
 let AC=null, master=null, noiseBuf=null, bus=null, dsend=null;
@@ -296,7 +329,7 @@ function initAudio(){
  AC=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
  const comp=AC.createDynamicsCompressor();
  comp.threshold.value=-16;comp.knee.value=8;comp.ratio.value=4;comp.attack.value=0.003;comp.release.value=0.18;
- master=AC.createGain();master.gain.value=0.85;master.connect(comp);comp.connect(AC.destination);
+ master=AC.createGain();master.gain.value=0.7;master.connect(comp);comp.connect(AC.destination);
  noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
  const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
 }
@@ -334,8 +367,8 @@ function bassN(t,m,d,v){const f0=mtof(m);const o=AC.createOscillator(),o2=AC.cre
  o.type='triangle';o.frequency.value=f0;o2.type='sine';o2.frequency.value=f0;
  f.type='lowpass';f.Q.value=1.4;f.frequency.setValueAtTime(720,t);f.frequency.exponentialRampToValueAtTime(160,t+Math.min(Math.max(d,0.05),0.28));
  env(gn,t,0.012,0.28*v,0.2*v,0.09,d,0.05);o.connect(f);f.connect(gn);o2.connect(gn);gn.connect(bus);o.start(t);o2.start(t);o.stop(t+d+0.28);o2.stop(t+d+0.28);}
-function leadN(t,m,d,v,s){const f0=mtof(m);const peak=0.1*v*s.lv;const dur=Math.max(0.16,d+0.14);
- bellTone(t,f0,dur,peak,true);bellTone(t,f0*2,Math.max(0.12,dur*0.72),peak*0.22,true);}
+function leadN(t,m,d,v,s){const f0=mtof(m);const peak=0.075*v*(s.lv||1);const dur=Math.max(0.12,Math.min(1.5,d+0.1));
+ bellTone(t,f0,dur,peak,true);if(m<84)bellTone(t,f0*2,Math.max(0.1,dur*0.7),peak*0.2,true);}
 function padN(t,ms,d,v){const f=AC.createBiquadFilter(),gn=AC.createGain(),trem=AC.createGain();f.type='lowpass';f.frequency.value=1200;f.Q.value=0.5;
  gn.gain.setValueAtTime(0.0001,t);gn.gain.setTargetAtTime(Math.max(0.0002,0.034*v),t,0.18);gn.gain.setTargetAtTime(0.0001,t+Math.max(0.12,d-0.05),0.22);
  trem.gain.value=1;const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=0.22;lg.gain.value=0.1;lfo.connect(lg);lg.connect(trem.gain);lfo.start(t);lfo.stop(t+d+1);
@@ -374,7 +407,7 @@ function songTime(){const lat=(AC.outputLatency||0)+(AC.baseLatency||0);return a
 // ---------- game state ----------
 let S=null, state='title';
 let hx=0,hw=0,lw=0,hitY=0,pxps=600;
-function layout(){hw=Math.min(W*0.94,560,Math.max(320,H*0.72));hw=Math.min(hw,W*0.94);hx=(W-hw)/2;lw=hw/4;hitY=H-Math.max(90,Math.min(150,H*0.15));pxps=H*(0.3+settings.speed*0.13);}
+function layout(){hw=Math.min(W*0.94,560,Math.max(320,H*0.72));hw=Math.min(hw,W*0.94);hx=(W-hw)/2;lw=hw/4;hitY=H-Math.max(90,Math.min(150,H*0.15));const sc=S&&S.song?S.song.scroll:1;pxps=H*(0.28+settings.speed*0.12)*sc;}
 const fx={parts:[],rings:[],pops:[],laneFlash:[0,0,0,0],laneMiss:[0,0,0,0],shake:0,missFlash:0,hitPulse:0};
 const press=[0,0,0,0];
 
@@ -389,6 +422,7 @@ async function startSong(idx){
  fx.parts.length=0;fx.rings.length=0;fx.pops.length=0;
  newBus(b.sd);
  lastClock=0;clk.ct=-1;
+ layout();
  S.t0=AC.currentTime+0.12;
  showScreen(null);state='play';$('#pauseBtn').classList.add('show');
 }
@@ -466,7 +500,8 @@ function finish(){
  const isBest=!AUTO&&!S.failed&&(!best||S.score>best.score);
  if(isBest)store.set(key,{score:S.score,acc:+acc.toFixed(1),grade,combo:S.maxCombo});
  const gc={S:'#f2c14e',A:'#6dff9a',B:'#9fd8ff',C:'#ffb0c0',D:'#ff5a6a'}[grade];
- $('#resSong').textContent=S.song.name+' · '+S.song.diff;
+ $('#resSong').textContent='Level '+(S.idx+1)+' · '+S.song.name+' · '+S.song.diff;
+ $('#nextBtn').style.display=S.idx<SONGS.length-1?'':'none';
  const ge=$('#resGrade');ge.textContent=grade;ge.style.color=gc;
  let badges='';if(S.failed)badges+='<span class="badge fail">FAILED</span>';
  if(isBest)badges+='<span class="badge">NEW BEST!</span>';
@@ -709,7 +744,9 @@ function frame(now){
 // ---------- input ----------
 addEventListener('keydown',e=>{
  if(e.code==='Escape'||e.code==='KeyP'){if(state==='play')pause();else if(state==='paused')resume();else if(state==='results'&&e.code==='Escape')quitToMenu();e.preventDefault();return;}
- if(state==='title'&&/^Digit[1-3]$/.test(e.code)){startSong(+e.code.slice(5)-1);return;}
+ if(state==='title'&&/^Digit[1-9]$/.test(e.code)){const n=+e.code.slice(5)-1;if(n<SONGS.length)startSong(n);return;}
+ if(state==='title'&&e.code==='Digit0'){startSong(SONGS.length-1);return;}
+ if(state==='results'&&e.code==='KeyN'&&!e.repeat){if(S&&S.idx<SONGS.length-1)startSong(S.idx+1);return;}
  if(state==='results'&&(e.code==='Enter'||e.code==='KeyR')&&!e.repeat){startSong(S?S.idx:0);return;}
  if(state==='paused'&&(e.code==='Space'||e.code==='Enter')){resume();e.preventDefault();return;}
  const l=KEYMAP[e.code];if(l===undefined)return;e.preventDefault();if(e.repeat)return;
@@ -729,6 +766,7 @@ $('#resumeBtn').addEventListener('click',resume);
 $('#restartBtn').addEventListener('click',()=>{const i=S.idx;startSong(i);});
 $('#quitBtn').addEventListener('click',quitToMenu);
 $('#retryBtn').addEventListener('click',()=>startSong(S?S.idx:0));
+$('#nextBtn').addEventListener('click',()=>{if(S&&S.idx<SONGS.length-1)startSong(S.idx+1);});
 $('#menuBtn').addEventListener('click',quitToMenu);
 
 // ---------- menu ----------
@@ -738,8 +776,8 @@ function renderSongs(){
  SONGS.forEach((s,i)=>{const b=store.get('best.'+s.id,null);
   const btn=document.createElement('button');btn.className='song';btn.style.setProperty('--c',s.col);
   const holds=s.built.notes.filter(n=>n.end).length;
-  btn.innerHTML=`<div class="num">${i+1}</div><div class="info"><div class="diff">${'★'.repeat(s.stars)}${'☆'.repeat(3-s.stars)} ${s.diff}</div><div class="name">${s.name}</div>
-   <div class="meta">${s.genre} · ${s.bpm} BPM · ${fmtT(s.built.len)} · ${s.built.notes.length} notes${holds?` (${holds} holds)`:''}</div></div>
+  btn.innerHTML=`<div class="num">${i+1}</div><div class="info"><div class="diff">${'★'.repeat(s.stars)}${'☆'.repeat(5-s.stars)} ${s.diff}</div><div class="name">${s.name}</div>
+   <div class="meta">Level ${i+1} · ${s.bpm} BPM · ${fmtT(s.built.len)} · ${s.built.notes.length} notes${holds?` · ${holds} holds`:''}</div></div>
    <div class="best">${b?`<b>${b.grade}</b>${b.score.toLocaleString()}<br>${b.acc}%`:'<span style="opacity:.6">not played</span>'}</div>`;
   btn.addEventListener('click',()=>startSong(i));el.appendChild(btn);});
 }
