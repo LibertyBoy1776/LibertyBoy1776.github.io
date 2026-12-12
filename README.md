@@ -1,6 +1,6 @@
 # Bob's Arcade
 
-Eighteen finished single-file HTML5 games, ready to play in the browser — including iPhone Safari. Each game is one self-contained page (Canvas 2D and Web Audio, no external dependencies).
+Nineteen finished single-file HTML5 games, ready to play in the browser — including iPhone Safari. Each game is one self-contained page (Canvas 2D and Web Audio, no external dependencies).
 
 **Live site:** https://libertyboy1776.github.io/
 
@@ -23,6 +23,7 @@ Eighteen finished single-file HTML5 games, ready to play in the browser — incl
 - [Lumi's Loop](https://libertyboy1776.github.io/lumis-loop.html) — maze chase
 - [Beat Drop](https://libertyboy1776.github.io/beat-drop.html) — rhythm game
 - [Christmas Beat Drop](https://libertyboy1776.github.io/christmas-beat-drop.html) — holiday rhythm game
+- [Christmas Meowdoku](https://libertyboy1776.github.io/christmas-meowdoku.html) — Christmas cat Sudoku (6×6 & 9×9) that plays a classic Christmas carol every time you solve a level
 - [Nova Strike](https://libertyboy1776.github.io/nova-strike.html) — space shooter
 - [Kestrel Run](https://libertyboy1776.github.io/kestrel-run.html) — spy car racer
 - [Highway Needle](https://libertyboy1776.github.io/highway-needle.html) — traffic weaving
