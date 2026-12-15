@@ -55,12 +55,14 @@ h2{margin:0;font-size:clamp(28px,8vw,48px);letter-spacing:.12em;color:#ffe066;te
   <div class="small">P / Esc / Enter to resume · M to mute</div>
 </div></div>
 
-<div class="scr" id="sOver"><div class="in">
+<div class="scr alb-host" id="sOver"><div class="in">
   <h2 id="oTitle">GAME OVER</h2>
   <div class="panel" id="oStats" style="text-align:center;font-size:15px"></div>
+  <div id="arcadeLb"></div>
   <button class="btn" id="btnAgain">FLY AGAIN</button>
   <div class="small">Enter to fly again</div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -444,6 +446,7 @@ function gameOver(){
  G.hi=Math.max(G.hi,LS.get('hi',0));
  $('oTitle').textContent=newHi?'NEW HIGH SCORE':'GAME OVER';
  $('oStats').innerHTML='Score <b>'+G.score.toLocaleString()+'</b><br>Reached wave <b>'+G.wave+'</b><br>Settlers saved <b>'+G.stats.saved+'</b> · lost <b>'+G.stats.lost+'</b><br>High score <b>'+G.hi.toLocaleString()+'</b>';
+ if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'skyherd',score:G.score});
  setTimeout(()=>{if(G.state==='over')$('sOver').classList.add('show');},900);
 }
 // ---------- render ----------

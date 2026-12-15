@@ -113,14 +113,16 @@ table.res td.pt{text-align:right;color:var(--sun);font-weight:900}
  <div class="note">P / Esc to resume · M to mute</div>
 </div></div>
 
-<div class="scr" id="scrResults"><div class="panel">
+<div class="scr alb-host" id="scrResults"><div class="panel">
  <h2 id="resTitle">RESULTS</h2><div id="resBadge"></div>
  <div id="resBody"></div>
+ <div id="arcadeLb"></div>
  <div class="row" id="resBtns"></div>
 </div></div>
 
-<div class="scr clear" id="scrPodium" style="align-items:flex-end"><div class="panel" style="margin-bottom:4vh">
+<div class="scr clear alb-host" id="scrPodium"><div class="panel" style="margin-bottom:4vh">
  <div id="podText"></div>
+ <div id="arcadeLbGp"></div>
  <div class="row"><button class="btn" id="btnPodOk">CONTINUE</button></div>
 </div></div>
 
@@ -128,6 +130,7 @@ table.res td.pt{text-align:right;color:var(--sun);font-weight:900}
  <h2>RECORDS</h2><div id="recBox"></div>
  <button class="btn2" id="btnRecBack">BACK</button>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 "use strict";
 // ---------- storage shim (sandbox safe) ----------
@@ -927,6 +930,34 @@ function openTrackScreen(){const row=$('trkRow');row.innerHTML='';const tt=LS.ge
  showScreen('scrTrack');}
 function trkGo(){ensureAudio();SFX.select();if(G.mode==='gp'){G.gpRace=0;G.gpPts=ROSTER.map(()=>0);G.gpLast=null;launch(CUPS[G.cup].tracks[0]);}else launch(G.trk);}
 function launch(ti){showScreen(null);$('btnPause').style.display='flex';G.paused=false;startRace(ti);G.cam=G.P;layout();}
+function postRaceBoard(res){
+ if(!window.ArcadeLB||!G.P||!res)return;
+ const me=res.findIndex(e=>e.r===G.P);
+ if(me<0)return;
+ const sec=+res[me].t||0;
+ const ms=Math.max(0,Math.round(sec*1000));
+ const cap=Math.min(999999,ms);
+ const track=G.T&&G.T.def?G.T.def.name:'this track';
+ let score,level,note;
+ if(G.mode==='tt'){
+  score=Math.max(1,1000000-cap);
+  level='tt-'+G.cls+'-'+G.trk;
+  note='Time trial · '+track+'. Faster times score higher (1,000,000 minus milliseconds).';
+ }else{
+  const place=Math.min(8,Math.max(1,me+1));
+  score=(9-place)*1000000+Math.max(0,999999-cap);
+  level='race-'+G.cls+'-'+G.trk;
+  note='Race · '+track+'. A better finishing place ranks higher, then a faster time.';
+ }
+ ArcadeLB.show(document.getElementById('arcadeLb'),{game:'whisker-wheels',score:score,level:level,note:note});
+}
+function postCupBoard(){
+ if(!window.ArcadeLB||!G.P)return;
+ const pts=G.gpPts?G.gpPts[ROSTER.indexOf(G.P.r)]|0:0;
+ const cup=CUPS[G.cup]?CUPS[G.cup].name:'Cup';
+ const cls=CLASSES[G.cls]?CLASSES[G.cls].name:'';
+ ArcadeLB.show(document.getElementById('arcadeLbGp'),{game:'whisker-wheels',score:pts,level:'gp-'+G.cls+'-'+G.cup,note:cup+' · '+cls+' · cup points.'});
+}
 // results
 window.__onResults=res=>{
  const P=G.P;const me=res.findIndex(e=>e.r===P);let html='',badge='',btns=[];
@@ -946,7 +977,7 @@ window.__onResults=res=>{
   $('resTitle').textContent=(P.fin?'YOU FINISHED '+ORD(me+1):'RACE OVER')+' · '+G.T.def.name.toUpperCase();}
  $('resBadge').innerHTML=badge;$('resBody').innerHTML=html;const bb=$('resBtns');bb.innerHTML='';
  btns.forEach(([l,a,pri])=>{const b=document.createElement('button');b.className=pri?'btn':'btn2';b.textContent=l;b.dataset.act=a;b.addEventListener('click',()=>resultAct(a));bb.appendChild(b);});
- $('btnPause').style.display='none';setTimeout(()=>{if(G.state==='results'){showScreen('scrResults');const f=bb.querySelector('.btn');if(f)f.classList.add('sel');}},400);
+ $('btnPause').style.display='none';postRaceBoard(res);setTimeout(()=>{if(G.state==='results'){showScreen('scrResults');const f=bb.querySelector('.btn');if(f)f.classList.add('sel');}},400);
 };
 function resultAct(a){SFX.select();
  if(a==='retry')launch(G.trk);else if(a==='tracks'){G.state='menu';startDemo();openTrackScreen();}else if(a==='title')toTitle();
@@ -954,7 +985,7 @@ function resultAct(a){SFX.select();
  else if(a==='podium'){const st=ROSTER.map((r,i)=>({r,p:G.gpPts[i]})).sort((x,y)=>y.p-x.p);G.podium=st.slice(0,3).map(e=>e.r);const place=st.findIndex(e=>e.r===G.P.r)+1;
   const cups=LS.get('cups',{});const key=G.cup+'_'+G.cls;if(!cups[key]||place<cups[key]){cups[key]=place;LS.set('cups',cups);}
   G.state='podium';G.conf=null;playMusic('fanfare');$('podText').innerHTML=`<div class="big" style="font-size:clamp(30px,6vw,52px)">${CUPS[G.cup].name} · ${CLASSES[G.cls].name}</div><div style="font-size:22px;font-weight:900;color:#fff;text-shadow:0 2px 0 #7a1f6b">${place<=3?['🏆 CHAMPION!','SILVER TROPHY!','BRONZE TROPHY!'][place-1]:'You placed '+ORD(place)+'. Next time!'} · ${G.gpPts[ROSTER.indexOf(G.P.r)]} pts</div>`;
-  showScreen('scrPodium');}}
+  postCupBoard();showScreen('scrPodium');}}
 function toTitle(){G.paused=false;engineSet(false,0,false);$('btnPause').style.display='none';G.state='title';startDemo();showScreen('scrTitle');playMusic('title');}
 function renderRecords(){const tt=LS.get('tt',{}),rb=LS.get('race',{}),cups=LS.get('cups',{});
  let h='<table class="res"><tr><th>TRACK</th><th>TIME TRIAL</th><th>BEST LAP</th><th>RACE BEST</th></tr>';TRACKS.forEach((t,i)=>{h+=`<tr><td>${t.name}</td><td>${tt[i]?fmtT(tt[i].t)+' <small>'+tt[i].ch+'</small>':'--'}</td><td>${tt[i]?fmtT(tt[i].lap):'--'}</td><td>${rb[i]?fmtT(rb[i].t)+' <small>'+rb[i].ch+'</small>':'--'}</td></tr>`;});h+='</table>';

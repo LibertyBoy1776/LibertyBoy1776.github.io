@@ -63,14 +63,16 @@ body.forceTouch #pad,body.forceTouch #btnJumpT{display:block}
   <div class="small">P / Esc to resume · M to mute</div>
 </div></div>
 
-<div class="scr" id="sOver"><div class="in">
+<div class="scr alb-host" id="sOver"><div class="in">
   <h2 id="oTitle">SHIFT OVER</h2>
   <div class="panel" id="oStats" style="text-align:center;font-size:15px"></div>
   <div class="nameIn" id="nameBox" style="display:none"><input id="nameIn" maxlength="6" placeholder="NAME" autocomplete="off"><button class="btn" id="btnSaveName">SAVE</button></div>
   <div class="panel" style="max-width:340px"><b>Top scores</b><ul id="hsList2"></ul></div>
+  <div id="arcadeLb"></div>
   <div class="row"><button class="btn" id="btnAgain">CLIMB AGAIN</button></div>
   <div class="small">Enter to climb again</div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -423,6 +425,7 @@ function gameOver(){
  $('oStats').innerHTML='Score <b>'+G.score.toLocaleString()+'</b><br>Reached <b>'+stageLabel()+'</b><br>Penny rescued <b>'+G.rescued+'</b> time'+(G.rescued===1?'':'s');
  $('nameBox').style.display=G.qualifies?'flex':'none';
  renderHS('hsList2');
+ if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'bob-climbs',score:G.score});
  setTimeout(()=>{if(G.state==='over')$('sOver').classList.add('show');},700);
 }
 function stageLabel(){return S().name+(G.loop>1?' (loop '+G.loop+')':'');}

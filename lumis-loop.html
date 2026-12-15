@@ -73,15 +73,17 @@ html,body{margin:0;height:100%;background:#060714;overflow:hidden;color:var(--in
  <div class="note">P / Esc to resume · M to mute</div>
 </div></div>
 
-<div class="scr" id="scrOver"><div class="panel">
+<div class="scr alb-host" id="scrOver"><div class="panel">
  <div class="kicker" id="ovTitle">GAME OVER</div>
  <div class="big" id="ovScore">0</div>
  <div id="ovBadge"></div>
  <div class="stats" id="ovStats"></div>
  <div class="hs" id="hsOver"></div>
+ <div id="arcadeLb"></div>
  <button class="btn" id="btnAgain">PLAY AGAIN</button><br><button class="btn2" id="btnTitle">TITLE</button>
  <div class="note">Enter to play again</div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 "use strict";
 // ---------- storage shim (sandbox safe) ----------
@@ -652,7 +654,7 @@ function setPaused(p){if(!['ready','play','dying','clear'].includes(G.state))ret
 window.__onOver=()=>{$('ovScore').textContent=fmt(G.score);
  $('ovBadge').innerHTML=G.lastHS===0&&G.score>0?'<span class="badge">NEW HIGH SCORE!</span>':G.lastHS>0?`<span class="badge" style="background:#8f7cff;color:#fff">RANKED #${G.lastHS+1}</span>`:'';
  $('ovStats').textContent=`Reached level ${G.level} · ${fmt(G.stats.motes)} motes · ${G.stats.bots} bots drained · ${G.stats.items} snacks`;
- renderHS($('hsOver'),G.lastHS);$('btnPause').style.display='none';setTimeout(()=>{if(G.state==='over'){showScreen('scrOver');layout();}},900);};
+ renderHS($('hsOver'),G.lastHS);$('btnPause').style.display='none';if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'lumis-loop',score:G.score});setTimeout(()=>{if(G.state==='over'){showScreen('scrOver');layout();}},900);};
 // ---------- input ----------
 const KEYDIR={ArrowUp:1,KeyW:1,ArrowLeft:2,KeyA:2,ArrowDown:3,KeyS:3,ArrowRight:4,KeyD:4};
 function setDir(d){if(G.P&&(G.state==='play'||G.state==='ready'))G.P.next=d;}

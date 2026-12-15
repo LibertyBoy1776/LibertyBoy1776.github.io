@@ -151,21 +151,24 @@ kbd{background:rgba(255,255,255,.12);border-radius:4px;padding:1px 5px;font-fami
   <div class="row"><button class="btn2" id="pQuit">QUIT TO TITLE</button></div>
 </div></div>
 
-<div class="scr" id="sWin"><div class="in">
+<div class="scr alb-host" id="sWin"><div class="in">
   <h2>THE SKY HOLDS</h2>
   <div class="rank" id="wRank">A</div>
   <div class="big" id="wTime">3:12</div>
   <div class="small">remaining</div>
   <div class="panel" id="wBody"></div>
+  <div id="arcadeLb"></div>
   <div class="row"><button class="btn" id="wAgain">PLAY AGAIN</button><button class="btn2" id="wTitle">TITLE</button></div>
 </div></div>
 
-<div class="scr" id="sLose"><div class="in">
+<div class="scr alb-host" id="sLose"><div class="in">
   <h2 id="lTitle">THE SKY WENT SILENT</h2>
   <canvas id="lCv" width="640" height="200" style="width:min(640px,100%);border-radius:12px;background:#05070c"></canvas>
+  <div id="arcadeLbLose"></div>
   <div class="panel">The Hush Engine fired. Across the valley, and then the world, lights folded in — a blackout with no dawn scheduled. The observatory is quiet now, except for the wind.</div>
   <div class="row"><button class="btn" id="lRetry">RETRY</button><button class="btn2" id="lTitle">TITLE</button></div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -855,11 +858,12 @@ function winGame(){
  const best=LS.get('best',0);if(left>best)LS.set('best',Math.floor(left));
  $('wRank').textContent=G.winRank;$('wTime').textContent=fmtT(left);
  $('wBody').innerHTML='The Hush Engine winds down. The green veil over the valley steadies, and the towns keep their lights. Solas\'s work is quiet.<br><br><b>Rank '+G.winRank+'</b> · '+(G.diff==='hard'?'Hard':'Normal')+' · hints used '+G.hintsUsed+(left>best?' · <b>NEW BEST</b>':'');
+ if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'silent-sky',score:Math.max(0,Math.floor(left)),level:G.diff==='hard'?'hard':'normal',note:'Seconds left when the sky holds. More time remaining ranks higher.'});
  $('topbar').classList.remove('on');$('invBar').classList.remove('on');
  setTimeout(()=>show('sWin'),700);
 }
 function loseGame(){
- if(G.state!=='play'&&G.state!=='lose')return;if(G.state==='play'){G.state='lose';G.endingT=0;G.losePhase=0;closeCu();$('toast').style.display='none';G.toastT=0;SFX.boom();try{renderRoom();}catch(e){}setTimeout(()=>SFX.lose(),400);playMusic('title');flash('#fff',0.9);$('topbar').classList.remove('on');$('invBar').classList.remove('on');}
+ if(G.state!=='play'&&G.state!=='lose')return;if(G.state==='play'){G.state='lose';G.endingT=0;G.losePhase=0;closeCu();$('toast').style.display='none';G.toastT=0;SFX.boom();try{renderRoom();}catch(e){}setTimeout(()=>SFX.lose(),400);playMusic('title');flash('#fff',0.9);$('topbar').classList.remove('on');$('invBar').classList.remove('on');if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLbLose'),{game:'silent-sky',score:0,level:G.diff==='hard'?'hard':'normal',note:'Seconds left when the sky holds. More time remaining ranks higher.'});}
 }
 
 // ---------- UI bindings ----------

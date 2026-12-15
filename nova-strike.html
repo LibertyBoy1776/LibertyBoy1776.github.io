@@ -108,7 +108,7 @@ h2{font-size:clamp(34px,9vw,60px);margin:0 0 6px;font-weight:900;letter-spacing:
   <div class="hint">ESC / P TO RESUME · M TO MUTE</div>
 </div></div>
 
-<div id="over" class="screen"><div class="inner">
+<div id="over" class="screen alb-host"><div class="inner">
   <h2>GAME OVER</h2>
   <div class="lbl">Final score</div>
   <div class="final" id="finalScore">0</div>
@@ -120,7 +120,9 @@ h2{font-size:clamp(34px,9vw,60px);margin:0 0 6px;font-weight:900;letter-spacing:
   </div>
   <div class="hint">ENTER TO RETRY · ESC FOR TITLE</div>
   <div class="cols" style="margin-top:16px"><div class="box"><h3>High scores</h3><ol class="hs" id="hsOver"></ol></div></div>
+  <div id="arcadeLb"></div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 const LS=(()=>{let s=null;try{s=window.localStorage;const t="__ns_t";s.setItem(t,"1");s.removeItem(t);}catch(e){s=null;}const m={};return{getItem:k=>{try{return s?s.getItem(k):(k in m?m[k]:null);}catch(e){return k in m?m[k]:null;}},setItem:(k,v)=>{m[k]=String(v);try{s&&s.setItem(k,v);}catch(e){}}};})();
 (()=>{
@@ -839,7 +841,7 @@ function gameOver(){
   $('finalScore').textContent=G.score.toLocaleString();
   $('newBadge').classList.toggle('hidden',!(r.rank===0&&G.score>0));
   $('finalStats').innerHTML=`<div><span>Wave</span><b>${G.wave}</b></div><div><span>Kills</span><b>${G.kills}</b></div><div><span>Max chain</span><b>${G.maxCombo}</b></div><div><span>Time</span><b>${Math.floor(G.t/60)}:${String(Math.floor(G.t%60)).padStart(2,'0')}</b></div>`;
-  renderHS($('hsOver'),r.list,r.rank);show('over',true);
+  renderHS($('hsOver'),r.list,r.rank);if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'nova-strike',score:G.score});show('over',true);
   $('btnPause').classList.add('hidden');$('btnBomb').classList.add('hidden');
 }
 function toTitle(){
