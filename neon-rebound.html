@@ -106,18 +106,20 @@ h2.win{text-shadow:0 0 18px #ffd23c,0 0 40px #ff9a1f;color:#fff6c8}
  <div class="hint">Esc / P to resume · M to mute</div>
 </div></div>
 
-<div class="screen" id="scrOver"><div class="inner">
+<div class="screen alb-host" id="scrOver"><div class="inner">
  <h2 id="overTitle">GAME OVER</h2>
  <div class="final" id="overScore">0</div>
  <div class="lbl">Final score</div>
  <div id="overBadge"></div>
  <div class="stats" id="overStats"></div>
  <div class="box"><h3>High scores</h3><ol class="hs" id="hsOver"></ol></div>
+ <div id="arcadeLb"></div>
  <div class="btns"><button class="btn big" id="btnAgain">PLAY AGAIN</button></div>
  <div class="btns"><button class="btn alt" id="btnTitle">TITLE</button></div>
 </div></div>
 </div>
 
+<script src="arcade-leaderboard.js"></script>
 <script>
 'use strict';
 /* ---------- Safe storage: never touches localStorage unguarded (sandboxed iframes throw) ---------- */
@@ -473,6 +475,7 @@ function gameOver(win){
  $('overBadge').innerHTML=G.hiNew===0&&G.score>0?'<div class="badge">NEW HIGH SCORE</div>':(G.hiNew>0?'<div class="badge">TOP '+(G.hiNew+1)+' SCORE</div>':'');
  $('overStats').innerHTML='<div><span>Round</span>'+(win?'13 / 13':G.level+' / '+TOTAL)+'</div><div><span>Bricks</span>'+G.stats.bricks+'</div><div><span>Capsules</span>'+G.stats.caps+'</div><div><span>Drones</span>'+G.stats.enemies+'</div>';
  renderHS('hsOver',G.hiNew);
+ if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'neon-rebound',score:G.score});
  setTimeout(()=>{if(G.state==='over'||G.state==='victory')showScreen('scrOver');},win?2600:1400);
 }
 function victory(){addScore(G.lives*5000);gameOver(true);}

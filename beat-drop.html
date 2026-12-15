@@ -77,17 +77,19 @@ h2{font-size:clamp(30px,8vw,52px);margin:0 0 6px;font-weight:900;letter-spacing:
   </div>
 </div>
 
-<div id="results" class="screen">
+<div id="results" class="screen alb-host">
   <div class="res-song" id="resSong"></div>
   <div class="grade" id="resGrade">S</div>
   <div id="resBadges"></div>
   <div class="stats" id="resStats"></div>
+  <div id="arcadeLb"></div>
   <div class="btns">
     <button class="btn" id="retryBtn">Retry</button>
     <button class="btn alt" id="menuBtn">Song select</button>
   </div>
 </div>
 
+<script src="arcade-leaderboard.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -454,6 +456,7 @@ function finish(){
  const c=S.c;
  $('#resStats').innerHTML=[['Score',S.score.toLocaleString()],['Accuracy',acc.toFixed(1)+'%'],['Max combo',S.maxCombo],['Best',(isBest?S.score:best?best.score:0).toLocaleString()],
   ['Perfect',c.P],['Great',c.Gr],['Good',c.Go],['Miss',c.M]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+ if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'beat-drop',score:(!AUTO&&S.score>0)?S.score:0,level:S.song.id,note:S.song.name+' · '+S.song.diff});
  showScreen('#results');renderSongs();
 }
 function pause(){if(state!=='play'||!S||S.done||S.failed)return;state='paused';S.playing=false;AC.suspend();

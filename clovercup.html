@@ -60,13 +60,15 @@ h2{margin:0;font-size:clamp(26px,7vw,44px);color:#fff4a0;text-shadow:0 2px 0 #3a
   <div class="row"><button class="btn" id="btnCardGo">CONTINUE</button></div>
 </div></div>
 
-<div class="scr" id="sOver"><div class="in">
+<div class="scr alb-host" id="sOver"><div class="in">
   <h2 id="oTitle">COURSE COMPLETE</h2>
   <div class="panel" style="overflow:auto;padding:8px"><table id="cardEnd"></table></div>
   <div class="panel" id="oStats" style="text-align:center"></div>
+  <div id="arcadeLb"></div>
   <div class="row"><button class="btn" id="btnAgain">PLAY AGAIN</button><button class="btn ghost" id="btnOverCard">SCORECARD</button></div>
   <div class="small">Enter to play again</div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -709,6 +711,8 @@ function finishCourse(){
  $('oStats').innerHTML=winner.name+' finished <b>'+winner.total+'</b>  ('+relS+' vs par '+par+')'
   +(G.hi!=null?'<br>Best total <b>'+G.hi+'</b>':'');
  fillCard($('cardEnd'),true);
+ const lbStrokes=winner.total|0;const lbScore=lbStrokes>0?Math.max(0,180-lbStrokes):0;
+ if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'clovercup',score:lbScore,level:G.nPlayers+'p',note:'Points are 180 minus total strokes, so a lower round ranks higher.'});
  setTimeout(()=>{if(G.state==='over')$('sOver').classList.add('show');},600);
  SFX.cheer();SFX.hio();
 }

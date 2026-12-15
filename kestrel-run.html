@@ -78,14 +78,16 @@ ol.hs li.new,ol.hs li.new .s{color:#7dffb0}ol.hs li.empty{opacity:.5;justify-con
  <div><button class="btn alt" id="btnQuit">ABORT TO TITLE</button></div>
 </div></div>
 
-<div class="screen" id="scrOver"><div class="inner">
+<div class="screen alb-host" id="scrOver"><div class="inner">
  <div class="agency" id="ovTitle">MISSION ENDED</div>
  <div class="big" id="ovScore">0</div>
  <div id="ovBadge"></div>
  <div class="tag" id="ovStats"></div>
  <div class="box"><h3>Agency records</h3><ol class="hs" id="hsOver"></ol></div>
+ <div id="arcadeLb"></div>
  <div><button class="btn" id="btnAgain">DRIVE AGAIN</button><button class="btn alt" id="btnTitle">TITLE</button></div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 'use strict';
 /* ===== Safe storage shim (sandboxed iframes throw on localStorage) ===== */
@@ -373,7 +375,7 @@ function gameOver(){setState('over');engineSet(false);setTrack('title');SFX.over
  $('ovScore').textContent=G.score.toLocaleString();$('ovTitle').textContent='MISSION ENDED · SECTOR '+G.sector;
  $('ovBadge').innerHTML=pos===0&&G.score>0?'<div class="badge">NEW AGENCY RECORD</div>':pos>0?'<div class="badge">RANKED #'+(pos+1)+'</div>':'';
  $('ovStats').textContent='Distance '+(G.dist/1000).toFixed(1)+' km · Hostiles destroyed '+G.stats.kills+' · Civilians hit '+G.stats.civ+' · Crashes '+G.stats.crashes+' · Gadgets used '+G.stats.gadgets;
- renderHS('hsOver',pos);setTimeout(()=>{if(G.state==='over')showScreen('scrOver');},1200);}
+ renderHS('hsOver',pos);if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'kestrel-run',score:G.score});setTimeout(()=>{if(G.state==='over')showScreen('scrOver');},1200);}
 function hiScore(){const l=LS.get('kr_scores',[]);return Math.max(G.score,l.length?l[0].s:0);}
 function newGame(){initAudio();
  Object.assign(G,{chunks:[{y0:-1500,y1:700,c0:240,c1:240,hw0:120,hw1:120,iw0:0,iw1:0,kind:'road'}],houses:[],ents:[],bullets:[],missiles:[],bombs:[],haz:[],parts:[],skids:[],pops:[],decals:[],

@@ -150,7 +150,7 @@ h2{font-size:clamp(30px,8vw,54px);margin:4px 0 4px;font-weight:900;letter-spacin
  <div class="hint">Esc / P to resume · M to mute</div>
 </div></div>
 
-<div class="screen" id="scrEnd"><div class="inner">
+<div class="screen alb-host" id="scrEnd"><div class="inner">
  <div class="mnum" id="endNum">CAMPAIGN OVER</div>
  <h2 id="endTitle">Game Over</h2>
  <div class="final" id="endScore">0</div>
@@ -159,8 +159,10 @@ h2{font-size:clamp(30px,8vw,54px);margin:4px 0 4px;font-weight:900;letter-spacin
  <div class="box"><h3 id="endRank">Rank</h3><div class="stats" id="endStats"></div></div>
  <div class="box"><h3>Medals</h3><div class="medals" id="endMedals"></div></div>
  <div class="box" style="max-width:460px"><h3>Top pilots</h3><ol class="hs" id="hsEnd"></ol></div>
+ <div id="arcadeLb"></div>
  <div class="btns"><button class="btn big" id="btnAgain">FLY AGAIN</button><button class="btn alt" id="btnTitle">TITLE</button></div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 'use strict';
 /* ===== Safe storage (sandboxed iframes throw on localStorage access) ===== */
@@ -807,6 +809,7 @@ function endCampaign(win){
  $('endMedals').innerHTML=medals.map(m=>'<div class="medal'+(m[2]?'':' no')+'" title="'+m[1]+'"><i style="--c:'+m[3]+'"></i><div><b>'+m[0]+'</b><br><span style="opacity:.7;font-size:11px">'+m[1]+'</span></div></div>').join('');
  if(got)SFX.medal();
  renderHS('hsEnd',pos);showScreen('scrEnd');
+ if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'blue-water-ace',score:G.score});
 }
 /* ===== Canvas / sprites ===== */
 const cv=$('cv'),ctx=cv.getContext('2d');

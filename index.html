@@ -403,9 +403,18 @@
       </section>
     </main>
 
+    <section aria-labelledby="leaderboards">
+      <h2 id="leaderboards">Leaderboards <span>· best score on any device</span></h2>
+      <div id="arcadeBoards"></div>
+    </section>
+
     <footer>
       <p>Nineteen cabinets. One folder. Play from the page you're on.</p>
     </footer>
   </div>
+  <script src="arcade-leaderboard.js"></script>
+  <script>
+    if (window.ArcadeLB) ArcadeLB.mountHome(document.getElementById('arcadeBoards'));
+  </script>
 </body>
 </html>

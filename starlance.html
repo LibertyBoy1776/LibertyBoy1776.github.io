@@ -138,7 +138,7 @@ h2{font-size:clamp(30px,8vw,52px);margin:4px 0;font-weight:900;letter-spacing:.0
  <div class="hint">Esc / P to resume · M to mute</div>
 </div></div>
 
-<div class="screen" id="scrEnd"><div class="inner">
+<div class="screen alb-host" id="scrEnd"><div class="inner">
  <div class="mnum" id="endNum"></div>
  <h2 id="endTitle">Game Over</h2>
  <div class="final" id="endScore">0</div>
@@ -146,8 +146,10 @@ h2{font-size:clamp(30px,8vw,52px);margin:4px 0;font-weight:900;letter-spacing:.0
  <div id="endBadge"></div>
  <div class="box"><h3 id="endRank">Rank</h3><div class="stats" id="endStats"></div></div>
  <div class="box" style="max-width:460px"><h3>Top pilots</h3><ol class="hs" id="hsEnd"></ol></div>
+ <div id="arcadeLb"></div>
  <div class="btns"><button class="btn big" id="btnAgain">FLY AGAIN</button><button class="btn alt" id="btnTitle">TITLE</button></div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 'use strict';
 /* ===== Safe storage shim (sandboxed iframes throw on localStorage) ===== */
@@ -509,6 +511,7 @@ function endCampaign(win){
  $('endRank').textContent='Rank: '+rank;
  $('endStats').innerHTML='<div><span>Missions won</span>'+(win?7:G.mi)+' / 7</div><div><span>Kills</span>'+G.kills+'</div><div><span>Laser accuracy</span>'+(G.shots?Math.round(G.hits/G.shots*100):0)+'%</div><div><span>Torpedo hits</span>'+G.torpHits+' / '+G.torpFired+'</div>';
  renderHS('hsEnd',pos);showScreen('scrEnd');
+ if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'starlance',score:G.score});
 }
 
 /* ===== Conduit run ===== */

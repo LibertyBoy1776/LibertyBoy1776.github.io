@@ -93,12 +93,14 @@ kbd{background:rgba(255,255,255,.15);border-radius:4px;padding:1px 5px;font-fami
  <div class="row"><button class="btn2" id="pRestart">RESTART</button><button class="btn2" id="pQuit">QUIT</button></div>
 </div></div>
 
-<div class="scr" id="sOver"><div class="in">
+<div class="scr alb-host" id="sOver"><div class="in">
  <h2 id="oTitle">WRECKED!</h2><div id="oBadge"></div><div class="big" id="oScore">0</div>
  <div class="panel"><div class="stats" id="oStats"></div><div id="oUnl"></div><table class="hs" id="oTable"></table></div>
+ <div id="arcadeLb"></div>
  <div class="row"><button class="btn" id="oRetry">RETRY</button><button class="btn2" id="oGarage">GARAGE</button><button class="btn2" id="oTitleB">TITLE</button></div>
  <div class="small">Enter / Space to retry instantly</div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -328,7 +330,7 @@ function gameOver(){S.state='over';S.overShown=true;S.overT=0;SFX.over();
  $('oStats').innerHTML=st.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
  let un='';CARS.forEach((c,i)=>{if(!prevUnl[i]&&isUnlocked(c))un+=`<div class="unl">🔓 NEW CAR UNLOCKED: ${c.name}!</div>`;else if(!isUnlocked(c)&&c.unlock.coins&&bank>=c.unlock.coins)un+=`<div class="unl">🪙 You can buy the ${c.name} in the Garage (${c.unlock.coins} coins)</div>`;});
  $('oUnl').innerHTML=un;if(un.includes('UNLOCKED'))setTimeout(()=>SFX.unlock(),700);
- $('oTable').innerHTML=hsTable(top,rank);show('sOver');}
+ $('oTable').innerHTML=hsTable(top,rank);if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'highway-needle',score:Math.floor(S.score)});show('sOver');}
 function hsTable(top,rank){if(!top.length)return '<tr><td style="text-align:center;opacity:.7">No runs yet. Go set one!</td></tr>';
  return '<tr><th>#</th><th>SCORE</th><th>DIST</th><th>CAR</th><th class="r">DATE</th></tr>'+top.map((e,i)=>`<tr${i===rank?' class="me"':''}><td>${i+1}</td><td><b>${fmt(e.s)}</b></td><td>${(e.m/1000).toFixed(2)} km</td><td>${e.car}</td><td class="r">${e.dt}</td></tr>`).join('');}
 // ---------- update ----------

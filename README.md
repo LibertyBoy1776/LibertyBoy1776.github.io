@@ -4,6 +4,8 @@ Nineteen finished single-file HTML5 games, ready to play in the browser — incl
 
 **Live site:** https://libertyboy1776.github.io/
 
+Scores are shared. `arcade-leaderboard.js` posts a result when a run ends and shows that game's online top 10. Your name is remembered in this browser. Christmas Beat Drop keeps a board per carol, Beat Drop per song, Christmas Meowdoku per difficulty, Silent Sky per mode, Clovercup per player count, and Whisker Wheels per track, class, and cup. The home page lists the best score for each game. If the leaderboard can't be reached, the game still plays and shows "Leaderboard unavailable."
+
 ## Bot Games
 
 - [Bot Bartender](https://libertyboy1776.github.io/bot-bartender.html) — Tapper-style bar game serving root-beer floats to John's bots

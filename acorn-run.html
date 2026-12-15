@@ -65,14 +65,16 @@ ol.hs li.new,ol.hs li.new .s{color:#7dff8a}ol.hs li.empty{opacity:.5;justify-con
  <div><button class="btn alt" id="btnQuit">QUIT TO TITLE</button></div>
 </div></div>
 
-<div class="screen" id="scrOver"><div class="inner">
+<div class="screen alb-host" id="scrOver"><div class="inner">
  <div class="sub" id="ovTitle">GAME OVER</div>
  <div class="big" id="ovScore">0</div>
  <div id="ovBadge"></div>
  <div class="tag" id="ovStats" style="margin-top:10px"></div>
  <div class="box"><h3>Top hoppers</h3><ol class="hs" id="hsOver"></ol></div>
+ <div id="arcadeLb"></div>
  <div><button class="btn" id="btnAgain">PLAY AGAIN</button><button class="btn alt" id="btnTitle">TITLE</button></div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 'use strict';
 /* ===== Safe storage shim (sandboxed iframes throw on localStorage) ===== */
@@ -283,7 +285,7 @@ function gameOver(){setState('over');setTrack('title');SFX.over();
  $('ovScore').textContent=G.score.toLocaleString();$('ovTitle').textContent='GAME OVER · LEVEL '+G.lvl;
  $('ovBadge').innerHTML=pos===0&&G.score>0?'<div class="badge">NEW HIGH SCORE!</div>':pos>0?'<div class="badge">#'+(pos+1)+' ON THE BOARD</div>':'';
  $('ovStats').textContent='Hops '+G.stats.hops+' · Burrows filled '+G.stats.homes+' · Golden acorns '+G.stats.acorns+' · Kits rescued '+G.stats.buddies;
- renderHS('hsOver',pos);setTimeout(()=>{if(G.state==='over')showScreen('scrOver');},900);}
+ renderHS('hsOver',pos);if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'acorn-run',score:G.score});setTimeout(()=>{if(G.state==='over')showScreen('scrOver');},900);}
 function hiScore(){const l=LS.get('ar_scores',[]);return Math.max(G.score,l.length?l[0].s:0);}
 /* ===== Rendering ===== */
 const cv=$('cv'),ctx=cv.getContext('2d');let VW=0,VH=0,DPR=1,T=40,OX=0,OY=0,HUDT=38,HUDB=34;

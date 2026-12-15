@@ -53,14 +53,16 @@ h2{margin:0;font-size:clamp(26px,7vw,44px);color:#ffe08a;letter-spacing:.04em}
   <div class="small">P / Esc to resume · M to mute</div>
 </div></div>
 
-<div class="scr" id="sOver"><div class="in">
+<div class="scr alb-host" id="sOver"><div class="in">
   <h2 id="oTitle">LAST CALL</h2>
   <div class="panel" id="oStats" style="text-align:center;font-size:15px"></div>
   <div class="nameIn" id="nameBox" style="display:none"><input id="nameIn" maxlength="6" placeholder="NAME" autocomplete="off"><button class="btn" id="btnSaveName">SAVE</button></div>
   <div class="panel" style="max-width:340px"><b>Top scores</b><ul id="hsList2"></ul></div>
+  <div id="arcadeLb"></div>
   <div class="row"><button class="btn" id="btnAgain">POUR AGAIN</button></div>
   <div class="small">Enter to pour again</div>
 </div></div>
+<script src="arcade-leaderboard.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -443,6 +445,7 @@ function gameOver(){
  $('oStats').innerHTML='Score <b>'+G.score.toLocaleString()+'</b><br>Reached round <b>'+G.round+'</b> · '+venueFor(G.round).name+'<br>Floats served <b>'+(G.totalServed||0)+'</b>';
  $('nameBox').style.display=G.qualifies?'flex':'none';
  renderHS('hsList2');
+ if(window.ArcadeLB)ArcadeLB.show(document.getElementById('arcadeLb'),{game:'bot-bartender',score:G.score});
  setTimeout(()=>{if(G.state==='over')$('sOver').classList.add('show');},700);
 }
 // ---------- render ----------
