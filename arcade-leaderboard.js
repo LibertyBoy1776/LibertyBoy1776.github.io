@@ -26,6 +26,7 @@
     { game: 'beat-drop', name: 'Beat Drop', href: 'beat-drop.html' },
     { game: 'christmas-beat-drop', name: 'Christmas Beat Drop', href: 'christmas-beat-drop.html' },
     { game: 'christmas-meowdoku', name: 'Christmas Meowdoku', href: 'christmas-meowdoku.html' },
+    { game: 'bot-wreck-the-halls', name: 'Bot Wreck the Halls', href: 'bot-wreck-the-halls.html' },
     { game: 'nova-strike', name: 'Nova Strike', href: 'nova-strike.html' },
     { game: 'kestrel-run', name: 'Kestrel Run', href: 'kestrel-run.html' },
     { game: 'highway-needle', name: 'Highway Needle', href: 'highway-needle.html' },
