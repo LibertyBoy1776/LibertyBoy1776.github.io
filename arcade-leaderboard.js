@@ -30,7 +30,8 @@
     { game: 'nova-strike', name: 'Nova Strike', href: 'nova-strike.html' },
     { game: 'kestrel-run', name: 'Kestrel Run', href: 'kestrel-run.html' },
     { game: 'highway-needle', name: 'Highway Needle', href: 'highway-needle.html' },
-    { game: 'good-dog', name: 'Good Dog', href: 'good-dog.html' }
+    { game: 'good-dog', name: 'Good Dog', href: 'good-dog.html' },
+    { game: 'sunny-court-hoops', name: 'Sunny Court Hoops', href: 'sunny-court-hoops.html' }
   ];
 
   var SONG_NAMES = {
@@ -189,6 +190,9 @@
     }
     if (game === 'clovercup') return level.replace(/p$/, '') + ' player' + (level === '1p' ? '' : 's');
     if (game === 'beat-drop' || game === 'christmas-beat-drop') return SONG_NAMES[level] || level;
+    if (game === 'sunny-court-hoops') {
+      return { shootout: '3-Point Shootout', 'pickup-easy': 'Pickup · Easy', 'pickup-normal': 'Pickup · Normal', 'pickup-pro': 'Pickup · Pro' }[level] || level;
+    }
     if (game === 'whisker-wheels') {
       var m = /^(tt|race|gp)-(\d)-(\d)$/.exec(level);
       if (!m) return level;
