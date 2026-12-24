@@ -30,7 +30,7 @@ h2{margin:0;font-size:clamp(26px,6.5vw,44px);letter-spacing:.04em;color:#f0d7a4;
 kbd{display:inline-block;padding:0 6px;border-radius:5px;border:1px solid #e8b15a;background:rgba(232,177,90,.12);font:700 12px ui-monospace,monospace;color:#ffe7b0}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .btn{font:900 16px inherit;letter-spacing:.06em;text-transform:uppercase;min-height:48px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;
- color:#2a1608;background:linear-gradient(#f6e0a8,#d4923a);box-shadow:0 3px 0 #7a4a14;touch-action:manipulation}
+ color:#2a1608;background:linear-gradient(#f6e0a8,#d4923a);box-shadow:0 3px 0 #7a4a14;touch-action:manipulation;text-decoration:none;display:inline-flex;align-items:center}
 .btn.alt{color:#1c2430;background:linear-gradient(#fff,#d5d0c6);box-shadow:0 3px 0 #6a6458}
 .btn:active{transform:translateY(2px)}
 .best{margin:0;font-size:14px;color:#f0d7a4}
@@ -152,6 +152,7 @@ body.playing #comms{bottom:calc(18px + env(safe-area-inset-bottom))}
     <div id="arcadeLb"></div>
     <div class="row">
       <button class="btn" id="againBtn" type="button">Run it again</button>
+      <a class="btn" id="level2Btn" href="mission-one-level-2.html">Play Level 2 →</a>
       <button class="btn alt" id="menuBtn" type="button">Title</button>
     </div>
   </div>
