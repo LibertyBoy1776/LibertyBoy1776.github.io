@@ -1,6 +1,6 @@
 # Bob's Arcade
 
-Twenty-three finished single-file HTML5 games, ready to play in the browser — including iPhone Safari. Each game is one self-contained page (Canvas 2D and Web Audio, no external dependencies).
+Twenty-four finished single-file HTML5 games, ready to play in the browser — including iPhone Safari. Each game is one self-contained page (Canvas 2D and Web Audio, no external dependencies).
 
 **Live site:** https://libertyboy1776.github.io/
 
@@ -27,6 +27,7 @@ Scores are shared. `arcade-leaderboard.js` posts a result when a run ends and sh
 - [Christmas Beat Drop](https://libertyboy1776.github.io/christmas-beat-drop.html) — ten traditional Christmas carols, each level harder than the last
 - [Christmas Meowdoku](https://libertyboy1776.github.io/christmas-meowdoku.html) — Christmas cat Sudoku (6×6 & 9×9) that plays a classic Christmas carol every time you solve a level
 - [Bot Wreck the Halls](https://libertyboy1776.github.io/bot-wreck-the-halls.html) — giant Christmas bots climb a snowy town and punch the buildings down
+- [Christmas Puppy Puzzle](https://libertyboy1776.github.io/christmas-puppy-puzzle.html) — 50-piece interlocking jigsaw of a Christmas golden retriever puppy that comes alive when the last piece snaps in
 - [Nova Strike](https://libertyboy1776.github.io/nova-strike.html) — space shooter
 - [Kestrel Run](https://libertyboy1776.github.io/kestrel-run.html) — spy car racer
 - [Highway Needle](https://libertyboy1776.github.io/highway-needle.html) — traffic weaving
