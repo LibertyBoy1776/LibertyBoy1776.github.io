@@ -32,7 +32,8 @@
     { game: 'highway-needle', name: 'Highway Needle', href: 'highway-needle.html' },
     { game: 'good-dog', name: 'Good Dog', href: 'good-dog.html' },
     { game: 'sunny-court-hoops', name: 'Sunny Court Hoops', href: 'sunny-court-hoops.html' },
-    { game: 'mission-one-level-1', name: 'Mission One — Level 1', href: 'mission-one-level-1.html' }
+    { game: 'mission-one-level-1', name: 'Mission One — Level 1', href: 'mission-one-level-1.html' },
+    { game: 'mission-one-level-2', name: 'Mission One — Level 2', href: 'mission-one-level-2.html' }
   ];
 
   var SONG_NAMES = {
