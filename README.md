@@ -1,6 +1,6 @@
 # Bob's Arcade
 
-Twenty-four finished single-file HTML5 games, ready to play in the browser — including iPhone Safari. Each game is one self-contained page (Canvas 2D and Web Audio, no external dependencies).
+Twenty-five finished single-file HTML5 games, ready to play in the browser — including iPhone Safari. Each game is one self-contained page (Canvas 2D and Web Audio, no external dependencies).
 
 **Live site:** https://libertyboy1776.github.io/
 
@@ -35,5 +35,6 @@ Scores are shared. `arcade-leaderboard.js` posts a result when a run ends and sh
 - [Sunny Court Hoops](https://libertyboy1776.github.io/sunny-court-hoops.html) — outdoor half-court basketball with a 3-point shootout and 3-on-3 pickup
 - [Mission One — Level 1: The Bank Job](https://libertyboy1776.github.io/mission-one-level-1.html) — top-down bank escape as Naya Komori, with earpiece override, rooftop fight, and helicopter extract
 - [Mission One — Level 2: The Caddel Estate](https://libertyboy1776.github.io/mission-one-level-2.html) — nighttime estate infiltration as Naya Komori, with camera jamming, Ella Caddel's hallway standoff, and a security-chief fight
+- [Mission One — Level 3: Headquarters and the Hotel](https://libertyboy1776.github.io/mission-one-level-3.html) — Ella joins N.A.O.A., trains at headquarters, then holds cover with Naya at a closed hotel conference
 
 On iPhone, open a game and tap Share → Add to Home Screen to keep it handy.
