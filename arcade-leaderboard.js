@@ -12,6 +12,7 @@
 
   var GAMES = [
     { game: 'bot-bartender', name: 'Bot Bartender', href: 'bot-bartender.html' },
+    { game: 'nebula-cantina', name: 'Nebula Cantina', href: 'nebula-cantina.html' },
     { game: 'bob-climbs', name: 'Bob Climbs', href: 'bob-climbs.html' },
     { game: 'bob-burrows', name: 'Bob Burrows', href: 'bob-burrows.html' },
     { game: 'skyherd', name: 'Skyherd', href: 'skyherd.html' },

@@ -1,6 +1,6 @@
 # Bob's Arcade
 
-Twenty-six finished single-file HTML5 games, ready to play in the browser — including iPhone Safari. Each game is one self-contained page (Canvas 2D and Web Audio, no external dependencies).
+Twenty-seven finished single-file HTML5 games, ready to play in the browser — including iPhone Safari. Each game is one self-contained page (Canvas 2D and Web Audio, no external dependencies).
 
 **Live site:** https://libertyboy1776.github.io/
 
@@ -9,6 +9,7 @@ Scores are shared. `arcade-leaderboard.js` posts a result when a run ends and sh
 ## Bot Games
 
 - [Bot Bartender](https://libertyboy1776.github.io/bot-bartender.html) — Tapper-style bar game serving root-beer floats to John's bots
+- [Nebula Cantina](https://libertyboy1776.github.io/nebula-cantina.html) — Tapper-style sequel serving glowing fizz to alien patrons at a frontier spaceport cantina
 - [Bob Climbs](https://libertyboy1776.github.io/bob-climbs.html) — climb girders and rescue Penny from Mega-Jefe
 - [Bob Burrows](https://libertyboy1776.github.io/bob-burrows.html) — dig tunnels and reboot chasing bots
 
